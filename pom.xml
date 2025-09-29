@@ -11,7 +11,7 @@
 	<groupId>com.example</groupId>
 	<artifactId>Board</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Board-1</name>
+	<name>Board</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
