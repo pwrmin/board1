@@ -27,5 +27,25 @@ public class AssignDAO {
 	}
 
 
-	 
+	public Object deleteLogin(String id) {
+		
+		return mybatis.delete("Assign.deleteLogin" , id);
+	}
+
+
+	public Object mypageupdate(AssignDTO dto) {
+		
+		return mybatis.update("Assign.mypageupdate" , dto);
+
+	
+	}
+	
+	public AssignDTO mypagelist(String id) {
+		
+		return mybatis.selectOne("Assign.mypagelist" , id);
+
+	
+	}
+	
+	
 }

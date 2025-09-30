@@ -11,9 +11,10 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 		public void addCorsMappings(CorsRegistry registry) {
 
 			registry.addMapping("/**") // 이 서버에 어떤 url 로 요청을 하든
-			.allowedOrigins("*")	   // 모든 출처
+			.allowedOrigins("http://10.5.5.0:3000")// 모든 출처 //http://10.5.5.12:3000 만 허가
 			.allowedMethods("*")	   // 모든 요청방식
-			.allowedHeaders("*");
+			.allowedHeaders("*")
+			.allowCredentials(true); // 0930 리액트에서 credentials true 후 여기도 추가
 			
 		}
 		

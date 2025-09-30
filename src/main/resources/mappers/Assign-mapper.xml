@@ -5,13 +5,32 @@
 <mapper namespace="Assign">
 
 	<insert id="insertAssign" parameterType="com.kedu.board.DTO.AssignDTO">	
-	insert into Assign (id,pw,name,email,zipcode,address1,address2) 
-	values(#{id},#{pw},#{name},#{email},#{zipcode},#{address1},#{address2})
-	
+	insert into Assign (id,pw,name,phone,email,zipcode,address1,address2) 
+	values(#{id},#{pw},#{name},#{phone},#{email},#{zipcode},#{address1},#{address2})
 	</insert>
-	<select id="">
+	
+	<select id="GoLogin" resultType="com.kedu.board.DTO.AssignDTO">
 	select id , pw from Assign where id = #{id} and pw = #{pw}
 	</select>
 	
+	<delete id="deleteLogin">
+	delete from Assign where id = #{id}
+	</delete>
+	
+	<update id="mypageupdate">
+   UPDATE Assign SET 
+   		pw = #{pw}, 
+   		name = #{name},				
+        phone = #{phone},
+        email = #{email},
+        zipcode = #{zipcode},
+        address1 = #{address1},
+        address2 = #{address2}
+    WHERE id = #{id}
+	</update>
+	
+	<select id="mypagelist" parameterType="String" resultType="com.kedu.board.DTO.AssignDTO">
+	select * from Assign where id = #{id}
+	</select>
 	
 </mapper>	

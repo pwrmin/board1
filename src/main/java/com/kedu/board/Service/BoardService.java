@@ -11,5 +11,5 @@ public class BoardService {
 	@Autowired
 	private BoardDAO dao;
 	
-	
+		
 }

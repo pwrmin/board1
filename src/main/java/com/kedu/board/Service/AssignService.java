@@ -18,6 +18,7 @@ public class AssignService {
 	
 	public int insertAssign(AssignDTO dto) {
 		
+		dto.setPw(Encrypt.encrypt(dto.getPw()));
 		
 		return dao.insertAssign(dto);
 	}
@@ -26,10 +27,26 @@ public class AssignService {
 		
 		Map<String , Object> param = new HashMap<>();
 		param.put("id", dto.getId());
-		param.put("pw", dto.getPw());
+		param.put("pw", Encrypt.encrypt(dto.getPw()));
 		
 		return dao.GoLogin(param);
 	}
+
+	public Object deleteLogin(String id) {
+		
+		return dao.deleteLogin(id);
+	}
+
+	public Object mypageupdate(AssignDTO dto) {
+		
+		return dao.mypageupdate(dto);
+	}
+
+	public AssignDTO mypagelist(String id) {
+		
+		return dao.mypagelist(id);
+	}
+
 
 	
 
